@@ -1,0 +1,245 @@
+/* =========================================================
+   倉鼠照顧書 — A4 橫向，16頁騎馬釘裝訂
+   A4: 297mm x 210mm
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@400;500;700;900&family=Caveat:wght@400;700&display=swap');
+
+:root {
+  --page-w: 297mm;
+  --page-h: 210mm;
+
+  /* 版面 A — 活潑漫畫風 */
+  --a-bg: #FFFFFF;
+  --a-cream: #FFF4E0;
+  --a-ink: #2B2018;
+  --a-red: #E63946;
+  --a-red-deep: #C02634;
+  --a-mint: #A8DADC;
+  --a-teal: #457B9D;
+  --a-yellow: #FFD670;
+  --a-pink: #FFB5A7;
+
+  /* 版面 B — 清新手繪風 */
+  --b-bg: #F7F3EA;
+  --b-paper: #FCF9F0;
+  --b-ink: #3A2E1F;
+  --b-red: #D64545;
+  --b-sage: #9CB380;
+  --b-mustard: #D4A574;
+  --b-sky: #B8CEDC;
+
+  /* 版面 C — 雜誌編輯風 */
+  --c-bg: #F1EFE9;
+  --c-paper: #FFFFFF;
+  --c-ink: #1A1A1A;
+  --c-red: #E63946;
+  --c-accent: #264653;
+  --c-muted: #8A8578;
+
+  --font-tc: 'Noto Sans TC', 'PingFang TC', sans-serif;
+  --font-maru: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+  --font-hand: 'Caveat', cursive;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #2a2a2a;
+  font-family: var(--font-maru);
+  color: var(--a-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 螢幕預覽容器 */
+.book {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 32px 16px 120px;
+}
+
+.page {
+  width: var(--page-w);
+  height: var(--page-h);
+  background: var(--a-bg);
+  color: var(--a-ink);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+  page-break-after: always;
+  break-after: page;
+}
+
+/* 頁碼與 trim 提示 */
+.page-num {
+  position: absolute;
+  bottom: 10mm;
+  font-family: var(--font-maru);
+  font-size: 10pt;
+  color: currentColor;
+  opacity: 0.5;
+  letter-spacing: 0.1em;
+}
+.page-num.left { left: 12mm; }
+.page-num.right { right: 12mm; }
+
+/* 裝訂線：騎馬釘，中央是折線 — 不需特別留大邊距，
+   但內容不要壓到訂口中央（距邊 10mm 內） */
+.gutter-safe-l { padding-left: 14mm; }
+.gutter-safe-r { padding-right: 14mm; }
+
+/* =========== 通用元件 =========== */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 10pt;
+  font-weight: 700;
+  background: var(--a-red);
+  color: white;
+}
+
+.stamp {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 2.5px solid currentColor;
+  border-radius: 4px;
+  transform: rotate(-2deg);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+.badge-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--a-red);
+  color: white;
+  font-weight: 900;
+  font-size: 18pt;
+  font-family: var(--font-maru);
+}
+
+/* 虛線框 / 筆記紙 */
+.note {
+  background: var(--a-cream);
+  border: 2px dashed var(--a-ink);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.ruby {
+  font-size: 0.5em;
+  vertical-align: super;
+  margin: 0 2px;
+  color: var(--a-red);
+  font-weight: 500;
+}
+
+/* Placeholder 插圖框（斜線） */
+.ph {
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(0,0,0,0.04) 0 8px,
+      transparent 8px 16px
+    ),
+    var(--a-cream);
+  border: 1.5px solid var(--a-ink);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--a-ink);
+  font-family: ui-monospace, monospace;
+  font-size: 9pt;
+  text-align: center;
+  padding: 8px;
+}
+.ph span { background: var(--a-bg); padding: 2px 8px; border-radius: 3px; border: 1px solid currentColor; }
+
+/* 列印 */
+@page {
+  size: A4 landscape;
+  margin: 0;
+}
+
+@media print {
+  html, body { background: white; }
+  .book { padding: 0; gap: 0; }
+  .page {
+    box-shadow: none;
+    margin: 0;
+  }
+  .tweaks, .print-btn { display: none !important; }
+}
+
+/* Tweaks 面板 */
+.tweaks {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  font-family: var(--font-tc);
+  font-size: 12px;
+  z-index: 1000;
+  min-width: 220px;
+  display: none;
+}
+.tweaks.open { display: block; }
+.tweaks h3 {
+  margin: 0 0 10px; font-size: 13px;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: #666;
+}
+.tweaks label {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.tweaks input[type="radio"] { accent-color: var(--a-red); }
+
+.print-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  background: var(--a-red);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-family: var(--font-tc);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+
+/* 頁面標籤（螢幕預覽時顯示） */
+.page-tag {
+  position: absolute;
+  top: -26px;
+  left: 0;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  color: #aaa;
+  letter-spacing: 0.1em;
+}
+@media print { .page-tag { display: none; } }
+
+.page-wrap { position: relative; }

@@ -1,0 +1,1390 @@
+/* 版面 A — 活潑漫畫風專屬樣式 */
+
+.style-a .page { background: var(--a-bg); color: var(--a-ink); font-family: var(--font-maru); }
+
+.style-a h1, .style-a h2, .style-a h3 { font-family: var(--font-maru); font-weight: 900; letter-spacing: 0.02em; }
+
+/* ========= P01 封面 ========= */
+.cover-a {
+  position: absolute; inset: 0;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  padding: 18mm 20mm;
+  background:
+    radial-gradient(circle at 85% 15%, var(--a-yellow) 0 60px, transparent 61px),
+    radial-gradient(circle at 12% 88%, var(--a-pink) 0 40px, transparent 41px),
+    var(--a-bg);
+}
+.cover-a::before {
+  content: '';
+  position: absolute; inset: 10mm;
+  border: 3px solid var(--a-ink);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.cover-a::after {
+  content: '';
+  position: absolute; inset: 12mm;
+  border: 1.5px solid var(--a-ink);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.cover-a .left {
+  padding: 14mm 4mm 4mm 8mm;
+  display: flex; flex-direction: column; justify-content: space-between;
+  z-index: 2;
+}
+.cover-a .kicker {
+  font-size: 10.5pt;
+  letter-spacing: 0.25em;
+  color: var(--a-red);
+  font-weight: 700;
+  border-bottom: 2px solid var(--a-ink);
+  padding-bottom: 6px;
+  width: fit-content;
+  white-space: nowrap;
+}
+.cover-a h1 {
+  font-size: 72pt;
+  line-height: 0.98;
+  margin: 16px 0 8px;
+  color: var(--a-ink);
+}
+.cover-a h1 em {
+  font-style: normal;
+  color: var(--a-red);
+  display: inline-block;
+  transform: rotate(-3deg);
+}
+.cover-a .sub {
+  font-size: 14pt;
+  font-weight: 500;
+  line-height: 1.5;
+  max-width: 90mm;
+}
+.cover-a .foot {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 10pt;
+}
+.cover-a .foot .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--a-ink); }
+
+.cover-a .right {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 2;
+}
+.cover-a .hero {
+  width: 90%; aspect-ratio: 1/1;
+  position: relative;
+}
+.cover-a .hero .ph {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  border: 3px solid var(--a-ink);
+  background: #FFF4E0 url('images/cover-hamster.jpg') center 45% / cover no-repeat;
+  font-size: 0;
+  overflow: hidden;
+}
+.cover-a .hero .ph span { display: none; }
+.cover-a .speech {
+  position: absolute;
+  top: 6%; right: -2%;
+  background: white;
+  border: 2.5px solid var(--a-ink);
+  border-radius: 50%;
+  width: 90px; height: 90px;
+  display: flex; align-items: center; justify-content: center;
+  transform: rotate(8deg);
+  font-weight: 900;
+  text-align: center;
+  font-size: 12pt;
+  line-height: 1.1;
+}
+.cover-a .stars { position: absolute; font-size: 28pt; }
+
+.cover-a .ribbon {
+  position: absolute;
+  bottom: 14mm; right: 14mm;
+  background: var(--a-red);
+  color: white;
+  padding: 8px 18px;
+  font-weight: 900;
+  font-size: 11pt;
+  letter-spacing: 0.1em;
+  transform: rotate(-3deg);
+  z-index: 3;
+}
+
+/* ========= P02 目錄 + 迎接 ========= */
+.page-two-col {
+  position: absolute; inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 14mm 14mm 18mm;
+  gap: 10mm;
+}
+.panel-title {
+  font-size: 22pt;
+  font-weight: 900;
+  color: var(--a-ink);
+  border-bottom: 3px solid var(--a-ink);
+  padding-bottom: 4px;
+  margin: 0 0 12px;
+  display: flex; align-items: baseline; gap: 10px;
+}
+.panel-title .en {
+  font-family: var(--font-hand);
+  font-size: 18pt;
+  color: var(--a-red);
+  font-weight: 400;
+}
+
+.toc-list { list-style: none; padding: 0; margin: 0; font-size: 11pt; }
+.toc-list li {
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px dotted rgba(0,0,0,0.2);
+}
+.toc-list .num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--a-red); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 11pt; flex-shrink: 0;
+}
+.toc-list .num.alt { background: var(--a-teal); }
+.toc-list .txt { flex: 1; font-weight: 500; }
+.toc-list .pg { color: var(--a-red); font-weight: 700; font-family: var(--font-hand); font-size: 14pt; }
+
+.welcome-checklist { list-style: none; padding: 0; margin: 0; font-size: 11pt; }
+.welcome-checklist li {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 0;
+}
+.welcome-checklist .box {
+  width: 20px; height: 20px;
+  border: 2.5px solid var(--a-ink);
+  border-radius: 4px;
+  flex-shrink: 0; margin-top: 2px;
+}
+
+/* ========= P03 認識倉鼠 ========= */
+.breeds-grid {
+  position: absolute; inset: 0;
+  padding: 14mm 16mm 18mm;
+  display: flex; flex-direction: column;
+}
+.breeds-grid .head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 10px;
+}
+.breeds-grid h2 {
+  font-size: 32pt; margin: 0; line-height: 1;
+}
+.breeds-grid h2 em { font-style: normal; color: var(--a-red); }
+.breeds-grid .lede { font-size: 10.5pt; max-width: 120mm; line-height: 1.5; margin: 4px 0 0; }
+
+.breed-cards {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8mm;
+  margin-top: 10mm;
+}
+.breed-card {
+  background: white;
+  border: 2.5px solid var(--a-ink);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex; flex-direction: column;
+  position: relative;
+}
+.breed-card.featured { background: var(--a-yellow); }
+.breed-card .tag {
+  position: absolute; top: -10px; left: 10px;
+  background: var(--a-red); color: white;
+  padding: 2px 10px; border-radius: 4px;
+  font-size: 9pt; font-weight: 900;
+}
+.breed-card .img {
+  aspect-ratio: 1.4/1;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+.breed-card h3 { margin: 0 0 4px; font-size: 14pt; }
+.breed-card .size { font-size: 9pt; color: var(--a-red); font-weight: 700; margin-bottom: 6px; }
+.breed-card p { margin: 0; font-size: 9.5pt; line-height: 1.5; }
+.breed-card .traits {
+  margin-top: auto; padding-top: 8px;
+  display: flex; flex-wrap: wrap; gap: 4px;
+}
+.breed-card .traits span {
+  background: var(--a-cream);
+  border: 1px solid var(--a-ink);
+  padding: 2px 8px; border-radius: 999px;
+  font-size: 8.5pt;
+}
+
+/* ========= P03 三線鼠特寫（重做） ========= */
+.breed-solo {
+  position: absolute; inset: 0;
+  padding: 14mm 16mm 18mm;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 10mm;
+}
+.solo-head { margin-bottom: 8mm; }
+.kicker-line {
+  display: inline-block;
+  font-size: 9pt;
+  letter-spacing: 0.25em;
+  color: var(--a-red);
+  font-weight: 700;
+  border-bottom: 2px solid var(--a-red);
+  padding-bottom: 3px;
+  margin-bottom: 6px;
+}
+.breed-solo h2 { font-size: 36pt; margin: 0 0 6px; line-height: 1; }
+.breed-solo h2 em { font-style: normal; color: var(--a-red); }
+.breed-solo .lede { font-size: 10.5pt; line-height: 1.6; margin: 0; }
+
+.solo-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 10px;
+  margin-bottom: 6mm;
+  background: var(--a-cream);
+  border: 2.5px solid var(--a-ink);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.fact-row {
+  display: flex; align-items: baseline; gap: 8px;
+  font-size: 10pt;
+  border-bottom: 1px dotted rgba(0,0,0,0.2);
+  padding: 3px 0;
+}
+.fact-row .k {
+  font-size: 9pt;
+  color: var(--a-red);
+  font-weight: 700;
+  min-width: 48px;
+  letter-spacing: 0.05em;
+}
+.fact-row .v { font-weight: 500; flex: 1; }
+
+.solo-traits { display: flex; flex-direction: column; gap: 6px; }
+.trait-card {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 4px 10px;
+  background: white;
+  border: 2px solid var(--a-ink);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+.trait-ic {
+  grid-row: 1 / span 2;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--a-yellow);
+  border: 2px solid var(--a-ink);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900;
+  font-family: var(--font-hand);
+  font-size: 16pt;
+}
+.trait-card b { font-size: 11pt; align-self: end; }
+.trait-card p { margin: 0; font-size: 9pt; line-height: 1.4; color: #444; }
+
+.solo-right {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.solo-photo {
+  width: 100%;
+  aspect-ratio: 1/1.05;
+  background: #FFF4E0 url('images/three-line-hamster.jpg') center 30% / cover no-repeat;
+  border: 3px solid var(--a-ink);
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 var(--a-red);
+}
+.photo-cap {
+  margin-top: 10px;
+  font-family: var(--font-hand);
+  font-size: 16pt;
+  color: var(--a-red);
+  transform: rotate(-2deg);
+  white-space: nowrap;
+}
+.solo-badge {
+  position: absolute;
+  top: -6mm; right: -4mm;
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: var(--a-red);
+  color: white;
+  border: 3px solid var(--a-ink);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900;
+  font-size: 10pt;
+  text-align: center;
+  line-height: 1.2;
+  transform: rotate(12deg);
+  box-shadow: 3px 3px 0 var(--a-ink);
+}
+/* ========= P04 身體構造（照片版） ========= */
+.anatomy2 {
+  position: absolute; inset: 0;
+  padding: 12mm 14mm 16mm;
+  display: flex; flex-direction: column;
+}
+.ana-head { margin-bottom: 6mm; max-width: 180mm; }
+.anatomy2 h2 { font-size: 32pt; margin: 4px 0 4px; line-height: 1; }
+.anatomy2 h2 em { font-style: normal; color: var(--a-red); }
+.anatomy2 .lede { font-size: 10.5pt; line-height: 1.5; margin: 0; }
+
+.photo-stage {
+  flex: 1;
+  position: relative;
+  border: 3px solid var(--a-ink);
+  border-radius: 12px;
+  margin: 0 62mm;
+  min-height: 110mm;
+}
+.photo-fill {
+  position: absolute; inset: 0;
+  background: url('images/hamster-anatomy.jpg') center / cover no-repeat;
+  border-radius: 9px;
+}
+
+.pin-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+  overflow: visible;
+}
+.pin2 {
+  position: absolute;
+  width: 56mm;
+  background: white;
+  border: 2px solid var(--a-ink);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 9pt;
+  line-height: 1.4;
+  box-shadow: 3px 3px 0 var(--a-red);
+  z-index: 4;
+}
+.pin2.left { right: calc(100% + 6mm); }
+.pin2.right { left: calc(100% + 6mm); }
+.pin2 b { color: var(--a-red); font-size: 10.5pt; display: block; margin-bottom: 2px; }
+.pin2 p { margin: 0; word-break: keep-all; overflow-wrap: break-word; }
+.pin-ear, .pin-eye, .pin-whisker {
+  transform: translateX(-100%);
+  padding-right: 0;
+}
+.pin-cheek, .pin-tooth, .pin-foot {
+  transform: translateX(100%);
+  flex-direction: row-reverse;
+}
+
+.pin-card {
+  width: 56mm;
+  background: white;
+  border: 2px solid var(--a-ink);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 9pt;
+  line-height: 1.4;
+  box-shadow: 3px 3px 0 var(--a-red);
+}
+.pin-card b { color: var(--a-red); font-size: 10.5pt; display: block; margin-bottom: 2px; }
+.pin-card p {
+  margin: 0;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+
+.pin-line { flex-shrink: 0; position: relative; }
+.pin-line svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.pin-line::after {
+  content: '';
+  position: absolute;
+  width: 10px; height: 10px;
+  background: var(--a-red);
+  border: 2px solid var(--a-ink);
+  border-radius: 50%;
+  top: 50%; transform: translateY(-50%);
+}
+.pin-ear .pin-line::after,
+.pin-eye .pin-line::after,
+.pin-whisker .pin-line::after { right: -5px; }
+.pin-cheek .pin-line::after,
+.pin-tooth .pin-line::after,
+.pin-foot .pin-line::after { left: -5px; }
+
+/* ========= P04 身體構造（舊版備用） ========= */
+.anatomy {
+  position: absolute; inset: 0;
+  padding: 14mm 16mm;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 10mm;
+}
+.anatomy h2 { font-size: 28pt; margin: 0 0 6px; }
+.anatomy h2 em { font-style: normal; color: var(--a-red); }
+.anatomy .lede { font-size: 10.5pt; line-height: 1.5; margin: 0 0 14px; }
+
+.anatomy-diagram {
+  position: relative;
+  background: var(--a-cream);
+  border: 2.5px solid var(--a-ink);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex; align-items: center; justify-content: center;
+}
+.anatomy-diagram .body {
+  width: 85%; aspect-ratio: 1.3/1;
+  border-radius: 60% 60% 50% 50%;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(0,0,0,0.08), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(0,0,0,0.04) 0 6px, transparent 6px 12px),
+    var(--a-pink);
+  border: 2.5px solid var(--a-ink);
+  position: relative;
+}
+.anatomy-diagram .label {
+  position: absolute;
+  font-size: 9pt;
+  font-weight: 700;
+  background: white;
+  border: 1.5px solid var(--a-ink);
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.anatomy-diagram .label::before {
+  content: '';
+  position: absolute;
+  width: 40px; height: 1.5px;
+  background: var(--a-ink);
+  top: 50%;
+}
+.anatomy-diagram .label.l::before { right: 100%; }
+.anatomy-diagram .label.r::before { left: 100%; }
+
+.anatomy-facts { display: flex; flex-direction: column; gap: 8px; font-size: 10pt; }
+.anatomy-facts .fact {
+  display: flex; gap: 10px;
+  background: white;
+  border: 2px solid var(--a-ink);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.anatomy-facts .fact .icon {
+  width: 36px; height: 36px; flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--a-mint);
+  border: 2px solid var(--a-ink);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900;
+  font-family: var(--font-hand);
+  font-size: 16pt;
+}
+.anatomy-facts .fact b { color: var(--a-red); }
+
+/* ========= P05 籠子必備設備 ========= */
+.cage {
+  position: absolute; inset: 0;
+  padding: 14mm 16mm;
+  display: flex; flex-direction: column;
+}
+.cage .head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 10px; }
+.cage h2 { font-size: 30pt; margin: 0; }
+.cage h2 em { font-style: normal; color: var(--a-red); }
+.cage .rule-stamp {
+  background: var(--a-red); color: white;
+  padding: 6px 12px; border-radius: 6px;
+  font-size: 10pt; font-weight: 900; letter-spacing: 0.1em;
+  transform: rotate(2deg);
+}
+
+.cage-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 8mm;
+  margin-top: 6mm;
+}
+.cage-photos {
+  display: grid;
+  grid-template-rows: 1.4fr 1fr;
+  gap: 6mm;
+}
+.cage-photo {
+  position: relative;
+  border: 3px solid var(--a-ink);
+  border-radius: 10px;
+  background: var(--a-cream);
+  overflow: hidden;
+  box-shadow: 4px 4px 0 var(--a-red);
+}
+.cage-photo .ph-fill {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+.cage-photo .cap {
+  position: absolute;
+  left: 8px; bottom: 8px;
+  background: white;
+  border: 2px solid var(--a-ink);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 9pt;
+  font-family: var(--font-hand);
+  color: var(--a-red);
+  font-weight: 700;
+  z-index: 1;
+}
+.cage-photo .tag-sm {
+  position: absolute;
+  right: 8px; top: 8px;
+  background: var(--a-yellow);
+  border: 2px solid var(--a-ink);
+  border-radius: 14px;
+  padding: 2px 10px;
+  font-size: 8.5pt;
+  font-weight: 700;
+  z-index: 1;
+}
+
+.cage-list { display: flex; flex-direction: column; gap: 5px; font-size: 10pt; }
+.cage-list .row {
+  display: flex; gap: 8px; align-items: flex-start;
+  padding: 5px 8px;
+  background: white;
+  border: 2px solid var(--a-ink);
+  border-radius: 6px;
+}
+.cage-list .row .n {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--a-red); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 10pt; flex-shrink: 0;
+}
+.cage-list .row b { display: block; font-size: 10pt; margin-bottom: 1px; }
+.cage-list .row p { margin: 0; font-size: 8.5pt; line-height: 1.35; color: #555; word-break: normal; overflow-wrap: break-word; }
+.cage-list .row > div:nth-child(2) { flex: 1; min-width: 0; }
+.cage-list .row .row-img {
+  width: 34px; height: 34px;
+  background-size: cover; background-position: center;
+  border: 2px solid var(--a-ink);
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: white;
+}
+
+/* ========= P06 適合溫度 ========= */
+.temp {
+  position: absolute; inset: 0;
+  padding: 18mm 20mm 20mm;
+  display: flex; flex-direction: column;
+}
+.temp h2 { font-size: 30pt; margin: 0; }
+.temp h2 em { font-style: normal; color: var(--a-red); }
+.temp-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 14mm;
+  align-items: center;
+  margin-top: 6mm;
+}
+
+.thermometer {
+  position: relative;
+  height: 110mm;
+  width: 46mm;
+  margin: 0 auto;
+}
+.thermometer .tube {
+  position: absolute; left: 50%; top: 0; bottom: 26mm;
+  transform: translateX(-50%);
+  width: 16mm;
+  background: linear-gradient(to bottom,
+    #FFE5E5 0%, #FFE5E5 23.3%,
+    white 23.3%, white 36.7%,
+    #E8F5E9 36.7%, #E8F5E9 50%,
+    white 50%, white 83.3%,
+    #E3F2FD 83.3%, #E3F2FD 100%
+  );
+  border: 3px solid var(--a-ink);
+  border-radius: 999px 999px 0 0;
+}
+.thermometer .bulb {
+  position: absolute; left: 50%; bottom: 0;
+  transform: translateX(-50%);
+  width: 30mm; height: 30mm;
+  background: var(--a-red);
+  border: 3px solid var(--a-ink);
+  border-radius: 50%;
+}
+.thermometer .fill {
+  position: absolute; left: 50%; bottom: 24mm;
+  transform: translateX(-50%);
+  width: 10mm;
+  background: var(--a-red);
+  border-radius: 999px 999px 0 0;
+}
+.thermometer .ticks {
+  position: absolute; left: 50%; top: 0; bottom: 26mm;
+  margin-left: 11mm;
+  display: flex; flex-direction: column; justify-content: space-between;
+  font-size: 8.5pt;
+  font-weight: 700;
+}
+.thermometer .ticks span { position: relative; }
+.thermometer .ticks span::before {
+  content: ''; position: absolute; left: -5mm; top: 50%;
+  width: 3.5mm; height: 1.5px; background: var(--a-ink);
+}
+.thermometer .zone {
+  position: absolute; right: -26mm;
+  background: white; border: 2px solid var(--a-ink);
+  border-radius: 6px; padding: 3px 7px;
+  font-size: 8.5pt; font-weight: 700;
+  white-space: nowrap;
+}
+.thermometer .zone::before {
+  content: ''; position: absolute; right: 100%; top: 50%;
+  width: 5mm; height: 1.5px; background: var(--a-ink);
+}
+.thermometer .zone.hot { top: 10%; color: var(--a-red); }
+.thermometer .zone.ok { top: 33%; background: var(--a-mint); }
+.thermometer .zone.cold { top: 64%; color: var(--a-teal); }
+
+.temp-tips { display: flex; flex-direction: column; gap: 7px; font-size: 9.5pt; line-height: 1.5; }
+.temp-tips .box {
+  border: 2.5px solid var(--a-ink); border-radius: 8px;
+  padding: 7px 11px; background: white;
+}
+.temp-tips .box.hot { background: #FFE5E5; }
+.temp-tips .box.ok { background: #E8F5E9; }
+.temp-tips .box.cold { background: #E3F2FD; }
+.temp-tips .box b { font-size: 11pt; display: block; margin-bottom: 2px; }
+.temp-tips .warn {
+  border: 2.5px dashed var(--a-red);
+  padding: 7px 11px;
+  background: var(--a-cream);
+  border-radius: 8px;
+  color: var(--a-red-deep);
+  font-weight: 700;
+  font-size: 9pt;
+}
+
+/* ========= P07 倉鼠的一天 ========= */
+.day-page {
+  position: absolute; inset: 0;
+  padding: 14mm 16mm;
+  display: flex; flex-direction: column;
+}
+.day-page h2 { font-size: 30pt; margin: 0; }
+.day-page h2 em { font-style: normal; color: var(--a-red); }
+.day-page .lede { font-size: 10.5pt; margin: 4px 0 8px; max-width: 220mm; }
+
+.day-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10mm;
+  margin-top: 4mm;
+}
+.day-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.day-section-head {
+  font-size: 13pt;
+  font-weight: 900;
+  padding: 5px 12px;
+  border-radius: 8px;
+  margin-bottom: 3px;
+  letter-spacing: 0.05em;
+}
+.day-section-head.sun {
+  background: #FFF3D0;
+  border: 2.5px solid #E6C35C;
+  color: #8B6914;
+}
+.day-section-head.moon {
+  background: #D6E4F0;
+  border: 2.5px solid #7BA3C9;
+  color: #2C4A6E;
+}
+.day-card {
+  display: grid;
+  grid-template-columns: 22mm 24px 1fr;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 2px solid var(--a-ink);
+}
+.day-card.sun {
+  background: #FFFBF0;
+  box-shadow: 2px 2px 0 #E6C35C;
+}
+.day-card.moon {
+  background: #F0F4F8;
+  box-shadow: 2px 2px 0 #7BA3C9;
+}
+.day-time {
+  font-weight: 900;
+  font-size: 11pt;
+  font-family: var(--font-hand);
+  color: var(--a-red);
+}
+.day-icon {
+  font-size: 16pt;
+  text-align: center;
+  line-height: 1;
+}
+.day-info b {
+  font-size: 10pt;
+  display: block;
+  margin-bottom: 1px;
+}
+.day-info p {
+  margin: 0;
+  font-size: 8.5pt;
+  line-height: 1.35;
+  color: #555;
+}
+.day-illust {
+  flex: 1;
+  min-height: 28mm;
+  margin-top: 4px;
+  border: 2.5px solid var(--a-ink);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 #E6C35C;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+/* ========= P08 食物圖鑑 可以吃 ========= */
+.food-good {
+  position: absolute; inset: 0;
+  padding: 14mm 16mm;
+  display: flex; flex-direction: column;
+}
+.food-good h2 { font-size: 30pt; margin: 0; }
+.food-good h2 em { font-style: normal; color: #2E7D32; }
+.ok-badge {
+  display: inline-block;
+  background: #2E7D32;
+  color: white;
+  font-size: 14pt;
+  font-weight: 900;
+  font-family: var(--font-hand);
+  padding: 2px 12px;
+  border-radius: 999px;
+  border: 2.5px solid var(--a-ink);
+  box-shadow: 2px 2px 0 var(--a-ink);
+  transform: rotate(-6deg);
+  letter-spacing: 0.1em;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+.food-good .lede { font-size: 10.5pt; margin: 4px 0 10px; }
+
+.food-section { margin-top: 4px; }
+.food-section h3 {
+  font-size: 11pt; margin: 0 0 3px;
+  display: flex; align-items: center; gap: 8px;
+  padding-bottom: 2px;
+  border-bottom: 2px solid var(--a-ink);
+}
+.food-section h3 .tag {
+  background: #2E7D32; color: white;
+  padding: 2px 10px; border-radius: 4px;
+  font-size: 9pt;
+}
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2.5mm;
+  margin-top: 4px;
+}
+.food-grid.small { grid-template-columns: repeat(8, 1fr); gap: 2.5mm; }
+
+.food-item {
+  background: white;
+  border: 2px solid var(--a-ink);
+  border-radius: 8px;
+  padding: 4px;
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;
+}
+.food-item .img {
+  width: 100%; aspect-ratio: 1/1;
+  border-radius: 50%;
+  margin-bottom: 4px;
+  background-size: cover;
+  background-position: center;
+  border: 1.5px solid var(--a-ink);
+}
+.food-item .name { font-size: 9pt; font-weight: 700; line-height: 1.1; }
+.food-item .amount { font-size: 7.5pt; color: #666; margin-top: 2px; font-family: var(--font-hand); }
+
+.portion-bar {
+  margin-top: 4mm;
+  background: var(--a-cream);
+  border: 2px solid var(--a-ink);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex; align-items: center; gap: 12px;
+  font-size: 10pt;
+}
+.portion-bar b { color: var(--a-red); font-size: 12pt; }
+
+/* ========= P09 不能吃 ========= */
+.food-bad {
+  position: absolute; inset: 0;
+  padding: 14mm 16mm;
+  display: flex; flex-direction: column;
+}
+.food-bad h2 { font-size: 30pt; margin: 0; color: var(--a-red); }
+.food-bad h2 em { font-style: normal; background: var(--a-ink); color: var(--a-red); padding: 0 8px; }
+.food-bad .lede { font-size: 10.5pt; margin: 4px 0 10px; }
+
+.danger-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3mm;
+  margin: 3mm 0;
+}
+.danger-item {
+  background: white;
+  border: 2.5px solid var(--a-red);
+  border-radius: 8px;
+  padding: 5px;
+  text-align: center;
+  position: relative;
+}
+.danger-item .img {
+  width: 100%; aspect-ratio: 1/1;
+  border-radius: 50%;
+  margin-bottom: 3px;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  border: 1.5px solid var(--a-red);
+}
+.danger-item .img::after {
+  content: '✕';
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--a-red);
+  font-weight: 900;
+  font-size: 52pt;
+  opacity: 0.85;
+  text-shadow:
+    2px 2px 0 white, -2px 2px 0 white, 2px -2px 0 white, -2px -2px 0 white;
+}
+.danger-item .name { font-weight: 900; font-size: 9pt; }
+.danger-item .why { font-size: 7.5pt; color: #666; margin-top: 1px; line-height: 1.2; }
+
+.portion-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6mm;
+  margin-top: 3mm;
+}
+.portion-section .box {
+  background: var(--a-cream);
+  border: 2.5px solid var(--a-ink);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.portion-section .box h4 {
+  margin: 0 0 4px; font-size: 11pt;
+  display: flex; align-items: center; gap: 6px;
+}
+.portion-section .box .num {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--a-red); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 9pt;
+}
+.portion-section ul { margin: 0; padding-left: 18px; font-size: 9pt; line-height: 1.5; }
+
+/* ========= P10 如何抱 ========= */
+.hold {
+  position: absolute; inset: 0;
+  padding: 14mm 16mm;
+  display: flex; flex-direction: column;
+}
+.hold h2 { font-size: 30pt; margin: 0; }
+.hold h2 em { font-style: normal; color: var(--a-red); }
+.hold .lede { font-size: 10.5pt; margin: 4px 0 10px; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5mm;
+  margin-top: 4mm;
+}
+.step {
+  background: white;
+  border: 2.5px solid var(--a-ink);
+  border-radius: 10px;
+  padding: 10px;
+  position: relative;
+}
+.step .num {
+  position: absolute; top: -14px; left: -10px;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--a-red); color: white;
+  font-family: var(--font-hand); font-size: 22pt;
+  display: flex; align-items: center; justify-content: center;
+  border: 2.5px solid var(--a-ink);
+  font-weight: 700;
+}
+.step .img {
+  aspect-ratio: 1/1; border-radius: 6px; margin-bottom: 6px; margin-top: 4px;
+  background-size: cover; background-position: center;
+  border: 2px solid var(--a-ink);
+}
+.step h4 { margin: 0 0 3px; font-size: 12pt; }
+.step p { margin: 0; font-size: 9pt; line-height: 1.4; color: #444; }
+
+.hold-rules {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6mm;
+  margin-top: 6mm;
+}
+.hold-rules .rule {
+  border: 2.5px solid;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 10pt;
+  line-height: 1.5;
+}
+.hold-rules .rule.do { border-color: #2E7D32; background: #E8F5E9; }
+.hold-rules .rule.dont { border-color: var(--a-red); background: #FFEBEE; }
+.hold-rules .rule h4 { margin: 0 0 4px; font-size: 13pt; }
+.hold-rules .rule.do h4 { color: #2E7D32; }
+.hold-rules .rule.dont h4 { color: var(--a-red); }
+.hold-rules ul { margin: 0; padding-left: 18px; }
+.hold-rules li { margin-bottom: 2px; }
+
+/* ========= P11 情緒辨識 ========= */
+.emotions {
+  position: absolute; inset: 0;
+  padding: 14mm 16mm;
+  display: flex; flex-direction: column;
+}
+.emotions h2 { font-size: 30pt; margin: 0; }
+.emotions h2 em { font-style: normal; color: var(--a-red); }
+.emotions .lede { font-size: 10.5pt; margin: 4px 0 10px; }
+
+.mood-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 5mm;
+  margin-top: 4mm;
+}
+.mood {
+  background: white;
+  border: 2.5px solid var(--a-ink);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex; flex-direction: column;
+  position: relative;
+}
+.mood .label {
+  position: absolute; top: -12px; left: 10px;
+  padding: 4px 10px;
+  color: white; font-weight: 900; font-size: 10pt;
+  border: 2px solid var(--a-ink);
+  border-radius: 4px;
+}
+.mood.happy .label { background: #FFB300; }
+.mood.calm .label { background: #66BB6A; }
+.mood.curious .label { background: #42A5F5; }
+.mood.scared .label { background: #AB47BC; }
+.mood.angry .label { background: var(--a-red); }
+.mood.sick .label { background: #455A64; }
+
+.mood .img {
+  aspect-ratio: 1.6/1; border-radius: 6px; margin: 6px 0;
+  background-size: cover; background-position: center;
+  border: 2px solid var(--a-ink);
+}
+.mood .sign { font-size: 9.5pt; margin: 0; line-height: 1.5; }
+.mood .sign b { color: var(--a-red); }
+.mood .action {
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1.5px dashed var(--a-ink);
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: #444;
+}
+.mood .action b { color: var(--a-ink); }
+
+/* ========= P12 清潔籠子 ========= */
+.clean {
+  position: absolute; inset: 0;
+  padding: 14mm 16mm;
+  display: flex; flex-direction: column;
+}
+.clean h2 { font-size: 30pt; margin: 0; }
+.clean h2 em { font-style: normal; color: var(--a-red); }
+.clean .lede { font-size: 10.5pt; margin: 4px 0 8px; }
+
+.clean-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6mm;
+  margin-top: 4mm;
+}
+.clean-steps { display: flex; flex-direction: column; gap: 5px; }
+.clean-steps .s {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 6px 8px;
+  background: white;
+  border: 2px solid var(--a-ink);
+  border-radius: 6px;
+}
+.clean-steps .s .n {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--a-teal); color: white;
+  font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.clean-steps .s b { font-size: 11pt; display: block; }
+.clean-steps .s p { margin: 0; font-size: 9pt; line-height: 1.4; color: #444; }
+
+.clean-freq {
+  background: var(--a-cream);
+  border: 2.5px solid var(--a-ink);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.clean-freq h3 { margin: 0 0 8px; font-size: 14pt; }
+.clean-freq table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+.clean-freq td, .clean-freq th {
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--a-ink);
+  text-align: left;
+}
+.clean-freq th { background: var(--a-ink); color: white; }
+.clean-freq .chip-small {
+  display: inline-block; padding: 2px 8px;
+  background: var(--a-red); color: white;
+  border-radius: 4px; font-size: 8.5pt; font-weight: 700;
+}
+.clean-freq .chip-small.week { background: var(--a-teal); }
+.clean-freq .chip-small.month { background: #8E24AA; }
+
+.clean-warn {
+  margin-top: 8px;
+  border: 2px dashed var(--a-red);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 9pt;
+  background: #FFEBEE;
+  color: var(--a-red-deep);
+  font-weight: 700;
+}
+
+/* ========= P13 生病 + 健康記錄 ========= */
+.health {
+  position: absolute; inset: 0;
+  padding: 14mm 16mm;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 8mm;
+}
+.health h2 { font-size: 26pt; margin: 0 0 4px; }
+.health h2 em { font-style: normal; color: var(--a-red); }
+.health .lede { font-size: 10pt; margin: 0 0 10px; }
+
+.symptoms { display: flex; flex-direction: column; gap: 5px; }
+.symptoms .sym {
+  display: flex; gap: 8px; align-items: flex-start;
+  padding: 6px 8px;
+  background: white;
+  border: 2px solid var(--a-ink);
+  border-radius: 6px;
+}
+.symptoms .sym .emo {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--a-pink);
+  border: 2px solid var(--a-ink);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900;
+  font-family: var(--font-hand);
+  font-size: 14pt;
+}
+.symptoms .sym b { font-size: 10.5pt; display: block; }
+.symptoms .sym p { margin: 0; font-size: 8.5pt; line-height: 1.3; color: #444; }
+
+.health-record {
+  background: white;
+  border: 2.5px solid var(--a-ink);
+  border-radius: 10px;
+  padding: 12px;
+}
+.health-record h3 {
+  margin: 0 0 8px; font-size: 14pt;
+  display: flex; align-items: center; gap: 6px;
+}
+.health-record table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+.health-record th, .health-record td {
+  border: 1.5px solid var(--a-ink);
+  padding: 6px 4px;
+  text-align: center;
+}
+.health-record th { background: var(--a-cream); font-size: 8.5pt; }
+.health-record td { height: 18px; }
+.health-record .tip {
+  font-size: 8.5pt;
+  color: #666;
+  margin-top: 6px;
+  font-family: var(--font-hand);
+  font-size: 11pt;
+}
+
+.vet-call {
+  grid-column: 1 / -1;
+  background: var(--a-red);
+  color: white;
+  border-radius: 10px;
+  padding: 8px 14px;
+  display: flex; align-items: center; gap: 14px;
+  font-weight: 700;
+  font-size: 10pt;
+  margin-top: auto;
+}
+.vet-call .big { font-size: 14pt; }
+
+/* ========= P14 迷思 + 小測驗 ========= */
+.myths {
+  position: absolute; inset: 0;
+  padding: 14mm 16mm;
+  display: flex; flex-direction: column;
+}
+.myths h2 { font-size: 28pt; margin: 0; }
+.myths h2 em { font-style: normal; color: var(--a-red); }
+
+.myth-list { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
+.myth-item {
+  display: grid;
+  grid-template-columns: 24mm 1fr 1fr;
+  gap: 8px;
+  align-items: center;
+  background: white;
+  border: 2px solid var(--a-ink);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 9.5pt;
+}
+.myth-item .q {
+  background: var(--a-red); color: white;
+  padding: 3px 6px; border-radius: 4px;
+  font-weight: 900; font-size: 9pt;
+  text-align: center;
+}
+.myth-item .wrong { color: #666; text-decoration: line-through; }
+.myth-item .right b { color: #2E7D32; }
+
+.quiz {
+  margin-top: 6mm;
+  background: var(--a-cream);
+  border: 2.5px solid var(--a-ink);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.quiz h3 {
+  margin: 0 0 8px; font-size: 14pt;
+  display: flex; align-items: center; gap: 8px;
+}
+.quiz h3 .badge {
+  background: var(--a-red); color: white;
+  padding: 2px 10px; border-radius: 4px;
+  font-size: 10pt;
+}
+.quiz-items { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 9.5pt; }
+.quiz-items .qi {
+  display: grid; grid-template-columns: 20px 1fr; gap: 6px;
+  align-items: start;
+}
+.quiz-items .qi b { color: var(--a-red); }
+.quiz-items .qi .opts {
+  display: flex; gap: 12px; margin-top: 2px;
+  font-size: 8.5pt; color: #555;
+}
+.quiz-items .qi .opts span {
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.quiz-items .qi .opts .box {
+  width: 12px; height: 12px;
+  border: 1.5px solid var(--a-ink);
+  display: inline-block;
+}
+.quiz-ans {
+  margin-top: 6px;
+  font-size: 8pt;
+  color: #666;
+  text-align: right;
+  font-family: var(--font-hand);
+  font-size: 11pt;
+}
+
+/* ========= P15 培養感情 + 壽命 ========= */
+.bond {
+  position: absolute; inset: 0;
+  padding: 14mm 16mm;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8mm;
+}
+.bond h2 { font-size: 26pt; margin: 0 0 4px; }
+.bond h2 em { font-style: normal; color: var(--a-red); }
+.bond .lede { font-size: 10pt; margin: 0 0 8px; }
+
+.bond-steps { display: flex; flex-direction: column; gap: 5px; }
+.bond-steps .b {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 6px 8px;
+  background: white;
+  border: 2px solid var(--a-ink);
+  border-radius: 6px;
+}
+.bond-steps .day-n {
+  min-width: 24mm;
+  font-weight: 900;
+  color: var(--a-red);
+  font-family: var(--font-hand);
+  font-size: 14pt;
+}
+.bond-steps .b b { font-size: 10.5pt; display: block; }
+.bond-steps .b p { margin: 0; font-size: 9pt; line-height: 1.4; color: #444; }
+
+.lifespan {
+  background: var(--a-cream);
+  border: 2.5px solid var(--a-ink);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.lifespan h3 { margin: 0 0 8px; font-size: 14pt; }
+
+.life-bar {
+  display: grid;
+  grid-template-columns: 20mm 1fr 1fr 1fr 1fr;
+  font-size: 8.5pt;
+  margin: 6px 0;
+}
+.life-bar .seg {
+  padding: 8px 4px;
+  text-align: center;
+  border: 1.5px solid var(--a-ink);
+  border-left: none;
+  font-weight: 700;
+}
+.life-bar .seg:first-child { border-left: 1.5px solid var(--a-ink); border-radius: 6px 0 0 6px; background: var(--a-ink); color: white; text-align: left; padding-left: 8px; }
+.life-bar .seg:last-child { border-radius: 0 6px 6px 0; }
+.life-bar .s1 { background: #FFF3E0; }
+.life-bar .s2 { background: #FFE082; }
+.life-bar .s3 { background: #FFAB91; }
+.life-bar .s4 { background: #BCAAA4; }
+
+.farewell {
+  background: white;
+  border: 2px dashed var(--a-ink);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 9.5pt;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+.farewell b { color: var(--a-red); }
+
+/* ========= P16 封底 + 檢查表 ========= */
+.back {
+  position: absolute; inset: 0;
+  padding: 14mm 16mm;
+  display: flex; flex-direction: column;
+}
+.back h2 {
+  font-size: 28pt; margin: 0;
+  text-align: center;
+}
+.back h2 em { font-style: normal; color: var(--a-red); }
+.back .sub { text-align: center; font-size: 10pt; margin: 4px 0 10px; color: #555; }
+
+.checklist-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6mm;
+}
+.checklist-card {
+  background: white;
+  border: 2.5px solid var(--a-ink);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.checklist-card h3 {
+  margin: 0 0 8px; font-size: 14pt;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 2px solid var(--a-ink);
+  padding-bottom: 4px;
+}
+.checklist-card h3 .tag {
+  background: var(--a-red); color: white;
+  padding: 2px 10px; border-radius: 4px;
+  font-size: 10pt;
+}
+.checklist-card h3 .tag.week { background: var(--a-teal); }
+.checklist-card ul { list-style: none; padding: 0; margin: 0; }
+.checklist-card li {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 4px 0;
+  font-size: 10pt;
+  border-bottom: 1px dotted rgba(0,0,0,0.15);
+}
+.checklist-card li:last-child { border-bottom: none; }
+.checklist-card .box {
+  width: 18px; height: 18px;
+  border: 2px solid var(--a-ink);
+  border-radius: 3px;
+  flex-shrink: 0; margin-top: 1px;
+}
+
+.back-foot {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 9pt;
+  color: #888;
+  font-family: var(--font-hand);
+  font-size: 12pt;
+}
